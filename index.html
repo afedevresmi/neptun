@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEPTUN PASHA - Animation Engine Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Starfield Background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">Neptun Pasha</h1>
+            <div class="header-controls">
+                <button id="langToggle" class="btn-icon" title="Language">🌐</button>
+                <button id="themeToggle" class="btn-icon" title="Theme">🎨</button>
+                <button id="settingsToggle" class="btn-icon" title="Settings">⚙️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2 class="hero-title" id="heroTitle">Animation Engine Platform</h2>
+        <p class="hero-subtitle" id="heroSubtitle">100+ Unique Professional Animations • Modular • Extensible</p>
+    </section>
+
+    <!-- Control Panel -->
+    <div class="control-panel" id="controlPanel">
+        <div class="control-group">
+            <label id="labelSpeed">Speed</label>
+            <input type="range" id="speedControl" min="0.5" max="3" step="0.1" value="1">
+            <span id="speedValue">1x</span>
+        </div>
+        <div class="control-group">
+            <label id="labelGlow">Glow</label>
+            <input type="range" id="glowControl" min="0" max="2" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <label id="labelTextSize">Text Size</label>
+            <input type="range" id="textSizeControl" min="0.8" max="1.5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <button id="randomBtn" class="btn">🎲 <span id="labelRandom">Random</span></button>
+            <button id="resetBtn" class="btn">↺ <span id="labelReset">Reset</span></button>
+        </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Search animations..." class="search-input">
+        <select id="categoryFilter" class="filter-select">
+            <option value="all">All Categories</option>
+        </select>
+        <select id="sortSelect" class="filter-select">
+            <option value="name">Sort by Name</option>
+            <option value="category">Sort by Category</option>
+        </select>
+        <button id="exportBtn" class="btn">📤 <span id="labelExport">Export</span></button>
+    </div>
+
+    <!-- Animation Grid -->
+    <main class="container">
+        <div id="animationGrid" class="animation-grid"></div>
+    </main>
+
+    <!-- Theme Builder Modal -->
+    <div id="themeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalThemeTitle">Theme Builder</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="themeList" class="theme-list"></div>
+                <div class="theme-builder">
+                    <h4 id="labelCustomTheme">Custom Theme</h4>
+                    <div class="color-picker-group">
+                        <label>Background</label>
+                        <input type="color" id="colorBg" value="#0a0a12">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>Card Background</label>
+                        <input type="color" id="colorCard" value="#12121f">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>Accent</label>
+                        <input type="color" id="colorAccent" value="#00ffff">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>Text</label>
+                        <input type="color" id="colorText" value="#ffffff">
+                    </div>
+                    <button id="applyCustomTheme" class="btn">Apply Custom Theme</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalExportTitle">Export Options</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <button class="btn export-option" data-export="all-css">Export All CSS</button>
+                <button class="btn export-option" data-export="theme">Export Current Theme</button>
+                <button class="btn export-option" data-export="plugin-template">Export Plugin Template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Maintenance Section -->
+    <div id="maintenanceAccess" style="position:fixed;bottom:10px;right:10px;opacity:0.1;cursor:pointer;font-size:8px;">🔧</div>
+    <div id="maintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Maintenance Access</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="password" id="maintenancePassword" placeholder="Enter password" class="search-input">
+                <button id="maintenanceSubmit" class="btn">Access</button>
+                <div id="maintenanceContent" style="display:none;margin-top:20px;">
+                    <h2 style="text-align:center;color:var(--accent);font-size:3em;animation:pulse 2s infinite;">BAKIMDA</h2>
+                    <p style="text-align:center;margin-top:20px;margin-bottom:30px;">System is under maintenance</p>
+                    
+                    <!-- Kişisel Kullanım Bölümü -->
+                    <div id="personalSection" style="display:none; width: 100%;">
+                        <h3 style="text-align:center;margin-bottom:20px;">Kişisel Kullanım 😈</h3>
+                        <div id="personalLogin">
+                            <input type="password" id="personalPassword" placeholder="Şifre girin" class="search-input" style="margin-bottom:15px;">
+                            <button id="personalSubmit" class="btn" style="width:100%;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);">Giriş Yap</button>
+                        </div>
+                        <div id="apiContent" style="display:none; text-align: center; margin-top: 20px;">
+                            <div id="imageDisplay" style="min-height: 200px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(0,0,0,0.3);">
+                                <p style="color: var(--text-secondary);">Görsel burada görünecek</p>
+                            </div>
+                            <select id="apiTypeSelect" class="filter-select" style="width: 100%; margin-bottom: 15px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 0.7rem; border-radius: 8px;">
+                                <option value="hass">hass</option><option value="hmidriff">hmidriff</option><option value="pgif">pgif</option><option value="4k">4k</option><option value="hentai">hentai</option><option value="holo">holo</option><option value="hneko">hneko</option><option value="neko">neko</option><option value="hkitsune">hkitsune</option><option value="kemonomimi">kemonomimi</option><option value="anal">anal</option><option value="hanal">hanal</option><option value="gonewild">gonewild</option><option value="kanna">kanna</option><option value="ass">ass</option><option value="pussy">pussy</option><option value="thigh">thigh</option><option value="hthigh">hthigh</option><option value="gah">gah</option><option value="coffee">coffee</option><option value="food">food</option><option value="paizuri">paizuri</option><option value="tentacle">tentacle</option><option value="boobs">boobs</option><option value="hboobs">hboobs</option><option value="yaoi">yaoi</option><option value="donator">donator</option><option value="cosplay">cosplay</option><option value="swimsuit">swimsuit</option><option value="pantsu">pantsu</option><option value="nakadashi">nakadashi</option>
+                            </select>
+                            <button id="fetchApiImage" class="btn" style="width:100%;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);">Tekrar İstek At</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Akıllı Tahta Bölümü -->
+                    <div id="smartBoardSection" style="display:none;">
+                        <h3 style="text-align:center;margin-bottom:20px;">Akıllı Tahta İçin 👌</h3>
+                        <input type="password" id="smartBoardPassword" placeholder="Şifre girin" class="search-input" style="margin-bottom:15px;">
+                        <button id="smartBoardSubmit" class="btn" style="width:100%;background:linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            Giriş Yap
+                        </button>
+                    </div>
+                    
+                    <!-- Ana Menü -->
+                    <div id="mainMenu" style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+                        <button id="personalUseBtn" class="btn" style="font-size:1.2em;padding:1rem 2rem;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            Kişisel Kullanım 😈
+                        </button>
+                        <button id="smartBoardBtn" class="btn" style="font-size:1.2em;padding:1rem 2rem;background:linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            Akıllı Tahta İçin 👌
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
